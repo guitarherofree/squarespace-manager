@@ -1,33 +1,33 @@
 workflow: ci
 status: success
-commit: fdd7f4b8ff2e6d383624c9b844bf925771281cb9
+commit: 5b959810fdb5bdfbcbc05f1e3c07051dd353d02a
 ref: main
-run: https://github.com/guitarherofree/squarespace-manager/actions/runs/46797351565
-date: 2026-12-02T02:47:38Z
+run: https://github.com/guitarherofree/squarespace-manager/actions/runs/46797786315
+date: 2026-12-02T02:55:09Z
 
 ===== logs/app-build.log: problems =====
 
 ===== logs/app-build.log: last 60 lines =====
-    construct-stub-executor-link-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Binary/Website.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-ExecutorLinkFileList-normal-x86_64.txt
+    construct-stub-executor-link-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Binary/Website.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-ExecutorLinkFileList-normal-arm64.txt
 note: Using stub executor library with Swift entry point. (in target 'Website' from project 'Website')
 
-Ld /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Binary/Website normal x86_64 (in target 'Website' from project 'Website')
+Ld /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Binary/Website normal arm64 (in target 'Website' from project 'Website')
     cd /Users/runner/work/squarespace-manager/squarespace-manager
-    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-macos14.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -O0 -L/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug -F/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Binary/Website.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Binary/Website
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -O0 -L/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug -F/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/PackageFrameworks -F/Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Binary/Website.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Binary/Website
 
 CreateUniversalBinary /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/MacOS/Website normal arm64\ x86_64 (in target 'Website' from project 'Website')
     cd /Users/runner/work/squarespace-manager/squarespace-manager
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Binary/Website /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Binary/Website -output /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/MacOS/Website
 
-ExtractAppIntentsMetadata (in target 'Website' from project 'Website')
-    cd /Users/runner/work/squarespace-manager/squarespace-manager
-    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Website --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk --xcode-version 16F6 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.freemanedwards.Website --output /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/Resources --target-triple arm64-apple-macos14.0 --target-triple x86_64-apple-macos14.0 --binary-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/MacOS/Website --dependency-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Website_dependency_info.dat --dependency-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Website_dependency_info.dat --stringsdata-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Website.SwiftFileList --source-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Website.SwiftFileList --metadata-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Website.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Website.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-02 02:47:36.583 appintentsmetadataprocessor[3614:14913] Starting appintentsmetadataprocessor export
-2026-12-02 02:47:36.587 appintentsmetadataprocessor[3614:14913] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-
 CopySwiftLibs /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app (in target 'Website' from project 'Website')
     cd /Users/runner/work/squarespace-manager/squarespace-manager
     builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/MacOS/Website.debug.dylib --scan-folder /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/Frameworks --scan-folder /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/PlugIns --scan-folder /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'Website' from project 'Website')
+    cd /Users/runner/work/squarespace-manager/squarespace-manager
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Website --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk --xcode-version 16F6 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.freemanedwards.Website --output /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/Resources --target-triple arm64-apple-macos14.0 --target-triple x86_64-apple-macos14.0 --binary-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/MacOS/Website --dependency-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Website_dependency_info.dat --dependency-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Website_dependency_info.dat --stringsdata-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Website.SwiftFileList --source-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Website.SwiftFileList --metadata-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Website.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/arm64/Website.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Intermediates.noindex/Website.build/Debug/Website.build/Objects-normal/x86_64/Website.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-02 02:55:08.464 appintentsmetadataprocessor[3365:14284] Starting appintentsmetadataprocessor export
+2026-12-02 02:55:08.469 appintentsmetadataprocessor[3365:14284] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 CodeSign /Users/runner/work/squarespace-manager/squarespace-manager/build/Build/Products/Debug/Website.app/Contents/MacOS/Website.debug.dylib (in target 'Website' from project 'Website')
     cd /Users/runner/work/squarespace-manager/squarespace-manager
@@ -70,74 +70,74 @@ RegisterWithLaunchServices /Users/runner/work/squarespace-manager/squarespace-ma
 
 
 ===== logs/tests.log: problems =====
-35:	 Executed 7 tests, with 0 failures (0 unexpected) in 0.108 (0.108) seconds
-37:	 Executed 7 tests, with 0 failures (0 unexpected) in 0.108 (0.108) seconds
-39:	 Executed 7 tests, with 0 failures (0 unexpected) in 0.108 (0.112) seconds
-82:	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
-95:	 Executed 5 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
-106:	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
-119:	 Executed 5 tests, with 0 failures (0 unexpected) in 0.037 (0.037) seconds
-130:	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-142:	 Executed 25 tests, with 0 failures (0 unexpected) in 0.066 (0.069) seconds
-144:	 Executed 25 tests, with 0 failures (0 unexpected) in 0.066 (0.071) seconds
+34:	 Executed 7 tests, with 0 failures (0 unexpected) in 0.118 (0.118) seconds
+36:	 Executed 7 tests, with 0 failures (0 unexpected) in 0.118 (0.118) seconds
+38:	 Executed 7 tests, with 0 failures (0 unexpected) in 0.118 (0.120) seconds
+80:	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+93:	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+104:	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+117:	 Executed 5 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
+128:	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+140:	 Executed 25 tests, with 0 failures (0 unexpected) in 0.045 (0.046) seconds
+142:	 Executed 25 tests, with 0 failures (0 unexpected) in 0.045 (0.049) seconds
 
 ===== logs/tests.log: last 60 lines =====
-Test Case '-[SiteKitTests.CustomCSSTests testMarkerChangesWithCSS]' passed (0.001 seconds).
+Test Case '-[SiteKitTests.CustomCSSTests testMarkerChangesWithCSS]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.CustomCSSTests testMergeReplacesEarlierBlockAndKeepsTheRest]' started.
-Test Case '-[SiteKitTests.CustomCSSTests testMergeReplacesEarlierBlockAndKeepsTheRest]' passed (0.002 seconds).
+Test Case '-[SiteKitTests.CustomCSSTests testMergeReplacesEarlierBlockAndKeepsTheRest]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.CustomCSSTests testWrapHasBeginEndAndMarker]' started.
-Test Case '-[SiteKitTests.CustomCSSTests testWrapHasBeginEndAndMarker]' passed (0.001 seconds).
-Test Suite 'CustomCSSTests' passed at 2026-12-02 02:45:58.852.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
-Test Suite 'DetectionTests' started at 2026-12-02 02:45:58.852.
+Test Case '-[SiteKitTests.CustomCSSTests testWrapHasBeginEndAndMarker]' passed (0.000 seconds).
+Test Suite 'CustomCSSTests' passed at 2026-12-02 02:54:00.316.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'DetectionTests' started at 2026-12-02 02:54:00.316.
 Test Case '-[SiteKitTests.DetectionTests testFallsBackToMarkupMarkers]' started.
-Test Case '-[SiteKitTests.DetectionTests testFallsBackToMarkupMarkers]' passed (0.001 seconds).
+Test Case '-[SiteKitTests.DetectionTests testFallsBackToMarkupMarkers]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.DetectionTests testNonSquarespacePage]' started.
 Test Case '-[SiteKitTests.DetectionTests testNonSquarespacePage]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.DetectionTests testReadsVersion70FromContext]' started.
-Test Case '-[SiteKitTests.DetectionTests testReadsVersion70FromContext]' passed (0.001 seconds).
+Test Case '-[SiteKitTests.DetectionTests testReadsVersion70FromContext]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.DetectionTests testReadsVersion71FromContext]' started.
-Test Case '-[SiteKitTests.DetectionTests testReadsVersion71FromContext]' passed (0.001 seconds).
-Test Suite 'DetectionTests' passed at 2026-12-02 02:45:58.855.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
-Test Suite 'MusicCatalogTests' started at 2026-12-02 02:45:58.855.
+Test Case '-[SiteKitTests.DetectionTests testReadsVersion71FromContext]' passed (0.000 seconds).
+Test Suite 'DetectionTests' passed at 2026-12-02 02:54:00.317.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'MusicCatalogTests' started at 2026-12-02 02:54:00.317.
 Test Case '-[SiteKitTests.MusicCatalogTests testBuildsYearGroupsInVisualOrder]' started.
 Test Case '-[SiteKitTests.MusicCatalogTests testBuildsYearGroupsInVisualOrder]' passed (0.001 seconds).
 Test Case '-[SiteKitTests.MusicCatalogTests testParsesSourceHTML]' started.
-Test Case '-[SiteKitTests.MusicCatalogTests testParsesSourceHTML]' passed (0.004 seconds).
+Test Case '-[SiteKitTests.MusicCatalogTests testParsesSourceHTML]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.MusicCatalogTests testPlacementHints]' started.
-Test Case '-[SiteKitTests.MusicCatalogTests testPlacementHints]' passed (0.006 seconds).
+Test Case '-[SiteKitTests.MusicCatalogTests testPlacementHints]' passed (0.003 seconds).
 Test Case '-[SiteKitTests.MusicCatalogTests testScansFolderAndCompares]' started.
-Test Case '-[SiteKitTests.MusicCatalogTests testScansFolderAndCompares]' passed (0.023 seconds).
+Test Case '-[SiteKitTests.MusicCatalogTests testScansFolderAndCompares]' passed (0.019 seconds).
 Test Case '-[SiteKitTests.MusicCatalogTests testTitlesAndYears]' started.
 Test Case '-[SiteKitTests.MusicCatalogTests testTitlesAndYears]' passed (0.003 seconds).
-Test Suite 'MusicCatalogTests' passed at 2026-12-02 02:45:58.892.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.037 (0.037) seconds
-Test Suite 'NormalizerTests' started at 2026-12-02 02:45:58.892.
+Test Suite 'MusicCatalogTests' passed at 2026-12-02 02:54:00.343.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
+Test Suite 'NormalizerTests' started at 2026-12-02 02:54:00.343.
 Test Case '-[SiteKitTests.NormalizerTests testContentHashIgnoresVolatileKeysAndOrder]' started.
 Test Case '-[SiteKitTests.NormalizerTests testContentHashIgnoresVolatileKeysAndOrder]' passed (0.001 seconds).
 Test Case '-[SiteKitTests.NormalizerTests testMarkupHashIgnoresScripts]' started.
-Test Case '-[SiteKitTests.NormalizerTests testMarkupHashIgnoresScripts]' passed (0.001 seconds).
+Test Case '-[SiteKitTests.NormalizerTests testMarkupHashIgnoresScripts]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.NormalizerTests testRedaction]' started.
 Test Case '-[SiteKitTests.NormalizerTests testRedaction]' passed (0.000 seconds).
 Test Case '-[SiteKitTests.NormalizerTests testSHA256]' started.
 Test Case '-[SiteKitTests.NormalizerTests testSHA256]' passed (0.000 seconds).
-Test Suite 'NormalizerTests' passed at 2026-12-02 02:45:58.894.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'PlanTests' started at 2026-12-02 02:45:58.894.
+Test Suite 'NormalizerTests' passed at 2026-12-02 02:54:00.344.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PlanTests' started at 2026-12-02 02:54:00.344.
 Test Case '-[SiteKitTests.PlanTests testRoutes]' started.
 Test Case '-[SiteKitTests.PlanTests testRoutes]' passed (0.000 seconds).
-Test Suite 'PlanTests' passed at 2026-12-02 02:45:58.895.
+Test Suite 'PlanTests' passed at 2026-12-02 02:54:00.345.
 	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
-Test Suite 'SnapshotTests' started at 2026-12-02 02:45:58.895.
+Test Suite 'SnapshotTests' started at 2026-12-02 02:54:00.345.
 Test Case '-[SiteKitTests.SnapshotTests testSnapshotAndDiff]' started.
-Test Case '-[SiteKitTests.SnapshotTests testSnapshotAndDiff]' passed (0.014 seconds).
-Test Suite 'SnapshotTests' passed at 2026-12-02 02:45:58.909.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.014 (0.014) seconds
-Test Suite 'SiteKitPackageTests.xctest' passed at 2026-12-02 02:45:58.909.
-	 Executed 25 tests, with 0 failures (0 unexpected) in 0.066 (0.069) seconds
-Test Suite 'All tests' passed at 2026-12-02 02:45:58.909.
-	 Executed 25 tests, with 0 failures (0 unexpected) in 0.066 (0.071) seconds
+Test Case '-[SiteKitTests.SnapshotTests testSnapshotAndDiff]' passed (0.009 seconds).
+Test Suite 'SnapshotTests' passed at 2026-12-02 02:54:00.353.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'SiteKitPackageTests.xctest' passed at 2026-12-02 02:54:00.353.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.045 (0.046) seconds
+Test Suite 'All tests' passed at 2026-12-02 02:54:00.353.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.045 (0.049) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 124.4
 ↳ Target Platform: arm64e-apple-macos14.0
