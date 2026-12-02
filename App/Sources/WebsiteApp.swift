@@ -29,6 +29,12 @@ struct WebsiteApp: App {
         }
         .defaultSize(width: 1280, height: 860)
 
+        Window("Squarespace", id: "squarespace") {
+            SquarespaceCSSWindowView()
+                .environment(model)
+        }
+        .defaultSize(width: 1200, height: 820)
+
         Window("Software Update", id: "updates") {
             UpdateWindowView()
                 .environment(updates)

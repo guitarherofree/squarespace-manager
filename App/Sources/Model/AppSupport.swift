@@ -60,6 +60,10 @@ struct AppPaths {
 
     var uploadsDirectory: URL { root.appendingPathComponent("Uploads", isDirectory: true) }
 
+    func stylesDirectory(_ id: UUID) -> URL {
+        siteDirectory(id).appendingPathComponent("Styles", isDirectory: true)
+    }
+
     func snapshotsDirectory(_ id: UUID) -> URL {
         siteDirectory(id).appendingPathComponent("Snapshots", isDirectory: true)
     }

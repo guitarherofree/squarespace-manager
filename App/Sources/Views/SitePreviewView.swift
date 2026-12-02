@@ -97,10 +97,12 @@ struct SitePreviewView: View {
     }
 }
 
-/// A WKWebView that shows the site as a logged-out visitor sees it.
+/// A WKWebView that shows the site as a logged-out visitor sees it, optionally with draft CSS
+/// added on top (kept across reloads and links), the way Custom CSS would apply it.
 struct WebView: NSViewRepresentable {
     let url: URL
     let reloadToken: Int
+    var css: String? = nil
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
@@ -111,17 +113,51 @@ struct WebView: NSViewRepresentable {
         configuration.websiteDataStore = .nonPersistent()
         let view = WKWebView(frame: .zero, configuration: configuration)
         view.allowsBackForwardNavigationGestures = true
+        context.coordinator.apply(css: css, to: view)
         context.coordinator.load(url, token: reloadToken, in: view)
         return view
     }
 
     func updateNSView(_ view: WKWebView, context: Context) {
         context.coordinator.load(url, token: reloadToken, in: view)
+        context.coordinator.apply(css: css, to: view)
     }
 
     final class Coordinator {
         private var loadedURL: URL?
         private var loadedToken: Int?
+        private var appliedCSS: String?
+        private var hasApplied = false
+
+        func apply(css: String?, to view: WKWebView) {
+            if hasApplied && appliedCSS == css { return }
+            hasApplied = true
+            appliedCSS = css
+            let source = Self.script(for: css)
+            let controller = view.configuration.userContentController
+            controller.removeAllUserScripts()
+            if css != nil {
+                controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+            }
+            view.evaluateJavaScript(source, completionHandler: nil)
+        }
+
+        /// Adds, updates or removes a <style id="website-app-draft"> at the end of the page's head.
+        static func script(for css: String?) -> String {
+            let encoded = (try? JSONEncoder().encode([css ?? ""])).flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\"]"
+            return """
+            (function (css) {
+              var style = document.getElementById('website-app-draft');
+              if (!css) { if (style) { style.remove(); } return; }
+              if (!style) {
+                style = document.createElement('style');
+                style.id = 'website-app-draft';
+                (document.head || document.documentElement).appendChild(style);
+              }
+              style.textContent = css;
+            })(\(encoded)[0]);
+            """
+        }
 
         func load(_ url: URL, token: Int, in view: WKWebView) {
             if loadedURL == url && loadedToken == token { return }

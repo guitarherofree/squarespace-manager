@@ -95,6 +95,8 @@ struct SiteDetailView: View {
                 .tabItem { Label("Preview", systemImage: "macwindow") }
             MusicView(siteID: siteID)
                 .tabItem { Label("Music", systemImage: "music.note.list") }
+            StylesView(siteID: siteID)
+                .tabItem { Label("Styles", systemImage: "paintbrush") }
             SnapshotsView(siteID: siteID)
                 .tabItem { Label("Snapshots", systemImage: "clock.arrow.circlepath") }
         }

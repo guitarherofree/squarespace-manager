@@ -23,6 +23,10 @@ final class AppModel {
 
     @ObservationIgnored private var snapshotTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var musicModels: [UUID: MusicModel] = [:]
+    @ObservationIgnored private var stylesModels: [UUID: StylesModel] = [:]
+
+    /// The site whose styles the Squarespace (Custom CSS) window shows.
+    var cssSiteID: UUID?
     private let client: HTTPClient = URLSessionHTTPClient(userAgent: AppInfo.userAgent)
 
     init() {
@@ -95,6 +99,8 @@ final class AppModel {
         snapshotTasks[id]?.cancel()
         sites.removeAll { $0.id == id }
         musicModels[id] = nil
+        stylesModels[id] = nil
+        if cssSiteID == id { cssSiteID = nil }
         if editorSiteID == id { editorSiteID = nil }
         manifests[id] = nil
         if selectedSiteID == id { selectedSiteID = sites.first?.id }
@@ -118,6 +124,15 @@ final class AppModel {
         }
         musicModels[id] = music
         return music
+    }
+
+    /// The Styles tab's model for a site, created on first use.
+    func styles(for id: UUID) -> StylesModel? {
+        if let existing = stylesModels[id] { return existing }
+        guard let url = self.site(id)?.homeURL else { return nil }
+        let styles = StylesModel(siteID: id, siteURL: url, folder: paths.stylesDirectory(id))
+        stylesModels[id] = styles
+        return styles
     }
 
     private func saveMusicSettings(for id: UUID, folder: URL?, pagePath: String, subtitles: [String: String]) {
