@@ -3,14 +3,11 @@
 To publish a release, add a `## x.y.z` section at the top with notes and push to main.
 
 ## 0.5.1
-- The ready-made Music page style now sets the works closer together, as one continuous ruled list under each year.
-
-## 0.5.0
 - **Ask Claude.** Click **Ask Claude** in the toolbar (⌘K) or type in the box on the new Home screen, and say what you want in your own words, like "add my 2024 pieces" or "make the year headings smaller". Claude reads your pages, checks your recordings folder, prepares pieces to add, and designs how the Music page looks, checking its work with screenshots on computer and phone sizes.
 - Claude can't change the live site on its own. New looks wait in a draft until you paste them into Squarespace, and you add pieces in Squarespace's editor with the app's checklist.
 - Claude needs an API key from the Claude Console (platform.claude.com). Add it in **Settings › Claude**, where you can also choose the model. API use is billed by the Console, separately from a Claude subscription. The key stays in your Mac's Keychain.
 - A simpler layout: a **Home** screen with the main tasks, and a sidebar with Music, Page Look, Preview, Changes and Site Settings in place of tabs.
-- **Page Look** has a ready-made style for the Music page: a ruled list of works with round play buttons, in the site's own typeface. Try it with **Use the Clean List Style**; **Undo** puts back what you had.
+- **Page Look** has a ready-made style for the Music page: a ruled list of works with round play buttons, in the site's own typeface. Under each year the works sit close together as one continuous list. Try it with **Use the Clean List Style**; **Undo** puts back what you had.
 
 ## 0.4.0
 - New **Styles** tab for the Music page. Edit CSS and see it on the live page as you type, with **Before/After** and desktop, tablet and phone widths. Nothing on the site changes until you paste the styles into Squarespace.
