@@ -33,27 +33,28 @@ The **Release** workflow builds the app on an Apple silicon Mac, signs it ad hoc
 
 ## What it does today
 
-- Connects to a site by address and detects the Squarespace version (7.0 or 7.1) and template.
-- Live preview at desktop, tablet and mobile widths.
-- Snapshots of every page's content, markup and the site's CSS, saved in `~/Library/Application Support/Website`, with a list of what changed since the previous snapshot.
+- **Ask Claude** (⌘K, or the box on Home): describe a change in your own words. Claude reads the site, compares your recordings folder with the Music page, prepares new pieces to add, and designs how the Music page looks, checking its work with screenshots. It never changes the live site itself. Needs a Claude API key from the [Claude Console](https://platform.claude.com/), set in **Settings › Claude**; API use is billed there, separately from a Claude subscription.
+- **Music**: shows which recordings aren't on the site, prepares them (MP3 or M4A, 160 MB at most), and opens Squarespace's editor beside a checklist of where each goes.
+- **Page Look**: draft styles for the Music page with a live Before/After preview, a ready-made clean list style, and the steps for pasting them into Squarespace's Custom CSS (the publishing route on the Personal plan).
+- **Preview** at desktop, tablet and phone widths, and **Changes**: snapshots of every page's content, markup and the site's CSS, saved in `~/Library/Application Support/Website`, with a list of what changed.
 
 | Milestone | Status |
 | --- | --- |
 | 1. Foundation: site connection, snapshots, updates | Done |
-| 2. Inspector: element selection, layers, search | Next |
-| 3. Style layer: drafts, previews, publishing, rollback | Planned |
-| 4. Hand-off editing for content, outside-change detection | Planned |
-| 5. AI assistant | Planned |
+| 2. Music: adding pieces by hand-off | Done |
+| 3. Styles: drafts, previews, publishing by Custom CSS | Done (Music page) |
+| 4. AI assistant | Done |
+| 5. Inspector, other pages, outside-change warnings | Planned |
 | 6. Site health dashboard | Planned |
-| 7. Full test pass | Planned |
 
 ## How it's built
 
 - `App/` – the SwiftUI app.
 - `Packages/SiteKit/` – site reading, detection, snapshots and diffs.
 - `Packages/GitHubReleaseUpdater/` – the in-app updater, shared in the same form by Freeman's other Swift apps.
+- `Packages/ClaudeClient/` – a small client for the Claude Messages API with tool use.
 - `branding/icon.svg` – the icon; `scripts/make_icons.sh` renders it into the app's icon set.
 - `project.yml` – the Xcode project, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen && xcodegen`).
 - `.github/workflows/ci.yml` builds and tests every push; `release.yml` publishes releases.
 
-Run the tests with `swift test --package-path Packages/SiteKit` and `swift test --package-path Packages/GitHubReleaseUpdater`.
+Run the tests with `swift test --package-path Packages/<name>` for each package in `Packages/`.

@@ -129,9 +129,13 @@ final class AssistantModel {
                 return
             }
             if !isCurrent(current) { return }
-            inputTokens += (response.usage?.inputTokens ?? 0) + (response.usage?.cacheReadInputTokens ?? 0)
-                + (response.usage?.cacheCreationInputTokens ?? 0)
-            outputTokens += response.usage?.outputTokens ?? 0
+            if let usage = response.usage {
+                let fresh: Int = usage.inputTokens ?? 0
+                let cached: Int = usage.cacheReadInputTokens ?? 0
+                let written: Int = usage.cacheCreationInputTokens ?? 0
+                inputTokens += fresh + cached + written
+                outputTokens += usage.outputTokens ?? 0
+            }
             if !response.content.isEmpty {
                 messages.append(Message(role: "assistant", content: response.content.map(Self.forHistory)))
             }
