@@ -103,6 +103,8 @@ final class PageInspector: NSObject, WKNavigationDelegate {
 
         let configuration = WKSnapshotConfiguration()
         configuration.snapshotWidth = NSNumber(value: Double(min(webView.frame.width, 1000)))
+        // The view isn't on screen, so don't wait for a screen update that may never come.
+        configuration.afterScreenUpdates = false
         let image = try await webView.takeSnapshot(configuration: configuration)
         guard let tiff = image.tiffRepresentation,
               let bitmap = NSBitmapImageRep(data: tiff),
