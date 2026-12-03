@@ -2,6 +2,9 @@
 
 To publish a release, add a `## x.y.z` section at the top with notes and push to main.
 
+## 0.5.1
+- The ready-made Music page style now sets the works closer together, as one continuous ruled list under each year.
+
 ## 0.5.0
 - **Ask Claude.** Click **Ask Claude** in the toolbar (⌘K) or type in the box on the new Home screen, and say what you want in your own words, like "add my 2024 pieces" or "make the year headings smaller". Claude reads your pages, checks your recordings folder, prepares pieces to add, and designs how the Music page looks, checking its work with screenshots on computer and phone sizes.
 - Claude can't change the live site on its own. New looks wait in a draft until you paste them into Squarespace, and you add pieces in Squarespace's editor with the app's checklist.

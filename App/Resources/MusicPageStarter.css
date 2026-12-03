@@ -15,6 +15,11 @@
   }
 }
 
+/* Works sit closer together: no gap between grid rows in the list */
+#collection-5e8ea865340c3108363f47f2 section.page-section:has(.sqs-block-audio) .fluid-engine {
+  row-gap: 0 !important;
+}
+
 /* Year headings: small, spaced, grey, with a rule underneath */
 #collection-5e8ea865340c3108363f47f2 section.page-section:has(.sqs-block-audio) .sqs-block-html p,
 #collection-5e8ea865340c3108363f47f2 section.page-section:has(.sqs-block-audio) .sqs-block-html p span {
