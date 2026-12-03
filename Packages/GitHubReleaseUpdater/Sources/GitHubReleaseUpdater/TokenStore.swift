@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-/// A read-only GitHub token in the login Keychain. Only needed for private repositories.
+/// A secret in the login Keychain: a read-only GitHub token (only needed for private repositories), or another key.
 public struct TokenStore: Sendable {
     public let service: String
     public let account: String
@@ -9,6 +9,12 @@ public struct TokenStore: Sendable {
     public init(appName: String) {
         service = "\(appName) GitHub token"
         account = "github"
+    }
+
+    /// A secret stored under any service name, such as an API key.
+    public init(service: String, account: String) {
+        self.service = service
+        self.account = account
     }
 
     public func read() -> String? {
