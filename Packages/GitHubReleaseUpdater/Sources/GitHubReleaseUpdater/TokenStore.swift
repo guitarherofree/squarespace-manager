@@ -17,6 +17,18 @@ public struct TokenStore: Sendable {
         self.account = account
     }
 
+    /// Whether a secret is stored, without reading it (so the Keychain doesn't ask for access).
+    public func exists() -> Bool {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecMatchLimit as String: kSecMatchLimitOne
+        ]
+        let status = SecItemCopyMatching(query as CFDictionary, nil)
+        return status == errSecSuccess || status == errSecInteractionNotAllowed
+    }
+
     public func read() -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,

@@ -30,6 +30,8 @@ final class StylesModel {
     private(set) var previewPath: String = "/music"
     var showDraft = true
     private(set) var liveStatus: LiveStatus = .unknown
+    /// Earlier versions, newest last, for undoing changes made by the assistant or a starter style.
+    private(set) var history: [String] = []
     private(set) var lastChecked: Date?
     var copiedAt: Date?
 
@@ -63,6 +65,37 @@ final class StylesModel {
         css = text
         liveStatus = .unknown
         saveSoon()
+    }
+
+    /// Replaces the whole draft, keeping the current version so it can be undone.
+    func replaceCSS(_ text: String) {
+        guard text != css else { return }
+        history.append(css)
+        if history.count > 30 { history.removeFirst(history.count - 30) }
+        css = text
+        liveStatus = .unknown
+        saveNow()
+    }
+
+    var canUndo: Bool { !history.isEmpty }
+
+    @discardableResult
+    func undo() -> Bool {
+        guard let previous = history.popLast() else { return false }
+        css = previous
+        liveStatus = .unknown
+        saveNow()
+        return true
+    }
+
+    /// A finished style for the Music page that ships with the app: a ruled list of works.
+    static let starterCSS: String? = Bundle.main.url(forResource: "MusicPageStarter", withExtension: "css")
+        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+
+    func useStarter() {
+        guard let starter = Self.starterCSS else { return }
+        replaceCSS(starter)
+        showDraft = true
     }
 
     func setPreviewPath(_ path: String) {

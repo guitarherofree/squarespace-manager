@@ -1,0 +1,101 @@
+/* Music page: a quiet, ruled list of works.
+   Scoped to the Music page only (its page ID), so no other page changes. */
+
+#collection-5e8ea865340c3108363f47f2 {
+  --works-ink: #1c1c1c;
+  --works-muted: #767676;
+  --works-rule: rgba(0, 0, 0, 0.14);
+  --works-wash: rgba(0, 0, 0, 0.035);
+}
+
+/* A wider list on tablets and computers. Phones already use the full width. */
+@media (min-width: 768px) {
+  #collection-5e8ea865340c3108363f47f2 section.page-section:has(.sqs-block-audio) .fe-block {
+    grid-column: 2 / 18 !important;
+  }
+}
+
+/* Year headings: small, spaced, grey, with a rule underneath */
+#collection-5e8ea865340c3108363f47f2 section.page-section:has(.sqs-block-audio) .sqs-block-html p,
+#collection-5e8ea865340c3108363f47f2 section.page-section:has(.sqs-block-audio) .sqs-block-html p span {
+  color: var(--works-muted) !important;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+}
+#collection-5e8ea865340c3108363f47f2 section.page-section:has(.sqs-block-audio) .sqs-block-html .sqs-html-content {
+  border-bottom: 1px solid var(--works-ink);
+  padding-bottom: 6px;
+}
+
+/* Players: no dark box; a hairline under each work */
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player.dark {
+  background: transparent !important;
+  border-bottom: 1px solid var(--works-rule);
+  color: var(--works-ink) !important;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player.dark * {
+  color: var(--works-ink) !important;
+}
+
+/* Titles in the site's serif; second lines smaller, grey and italic */
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .title {
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .artistName {
+  color: var(--works-muted) !important;
+  font-style: italic;
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+
+/* A round outlined play button that fills in on hover */
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .action::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid var(--works-ink);
+  border-radius: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .action .play,
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .action .pause {
+  position: relative;
+  z-index: 1;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .play-button {
+  border-left: 10px solid var(--works-ink) !important;
+  border-top-width: 6px !important;
+  border-bottom-width: 6px !important;
+  margin-left: 3px;
+  transition: border-color 0.2s ease;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .pause-button {
+  border-color: var(--works-ink) !important;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player:hover .action::after,
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player.playing .action::after,
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player.play-state-playing .action::after {
+  background-color: var(--works-ink);
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player:hover .play-button {
+  border-left-color: #ffffff !important;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player.playing .pause-button,
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player.play-state-playing .pause-button {
+  border-color: #ffffff !important;
+}
+
+/* Progress: a faint wash behind the played part */
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .played {
+  background: var(--works-wash) !important;
+}
+#collection-5e8ea865340c3108363f47f2 .sqs-widgets-audio-player .played .icon {
+  background: transparent !important;
+}

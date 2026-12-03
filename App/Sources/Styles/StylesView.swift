@@ -31,12 +31,29 @@ struct StylesContentView: View {
         @Bindable var styles = styles
         HSplitView {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Music page styles")
+                Text("How the Music page looks")
                     .font(.headline)
-                Text("Edit the CSS here and the preview updates as you type. Your site doesn't change until you paste the styles into Squarespace's Custom CSS.")
+                Text("Ask Claude for a change, start from the ready-made style, or edit the CSS yourself. The preview updates right away. Your site doesn't change until you paste the styles into Squarespace's Custom CSS.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+
+                HStack {
+                    Button {
+                        app.showsAssistant = true
+                    } label: {
+                        Label("Ask Claude", systemImage: "sparkles")
+                    }
+                    if StylesModel.starterCSS != nil {
+                        Button("Use the Clean List Style") { styles.useStarter() }
+                            .help("A ruled list of works with round play buttons, made for your Music page. You can undo it.")
+                    }
+                    Spacer()
+                    if styles.canUndo {
+                        Button("Undo") { styles.undo() }
+                            .help("Go back to the version before the last replacement")
+                    }
+                }
 
                 TextEditor(text: Binding(get: { styles.css }, set: { styles.setCSS($0) }))
                     .font(.system(.callout, design: .monospaced))

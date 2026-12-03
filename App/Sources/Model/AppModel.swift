@@ -2,10 +2,45 @@ import Foundation
 import Observation
 import SiteKit
 
+/// The screens in the main window's sidebar.
+enum AppSection: String, CaseIterable, Identifiable {
+    case home, music, look, preview, changes, settings
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .home: return "Home"
+        case .music: return "Music"
+        case .look: return "Page Look"
+        case .preview: return "Preview"
+        case .changes: return "Changes"
+        case .settings: return "Site Settings"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .home: return "house"
+        case .music: return "music.note.list"
+        case .look: return "paintbrush"
+        case .preview: return "macwindow"
+        case .changes: return "clock.arrow.circlepath"
+        case .settings: return "gearshape"
+        }
+    }
+}
+
 @MainActor
 @Observable
 final class AppModel {
     var sites: [SiteRecord] = []
+    var selectedSection: AppSection = .home
+    /// Whether the Ask Claude panel is open.
+    var showsAssistant = false
+    /// A window to open, for code that can't open windows itself (the assistant). The main view opens it.
+    var pendingWindow: String?
+    let claude: ClaudeSettings
     var selectedSiteID: UUID?
     var isAddingSite = false
     var errorMessage: String?
@@ -24,12 +59,14 @@ final class AppModel {
     @ObservationIgnored private var snapshotTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var musicModels: [UUID: MusicModel] = [:]
     @ObservationIgnored private var stylesModels: [UUID: StylesModel] = [:]
+    @ObservationIgnored private var assistants: [UUID: AssistantModel] = [:]
 
     /// The site whose styles the Squarespace (Custom CSS) window shows.
     var cssSiteID: UUID?
     private let client: HTTPClient = URLSessionHTTPClient(userAgent: AppInfo.userAgent)
 
     init() {
+        claude = ClaudeSettings()
         paths.migrateLegacyData()
         loadSites()
         for site in sites {
@@ -100,6 +137,8 @@ final class AppModel {
         sites.removeAll { $0.id == id }
         musicModels[id] = nil
         stylesModels[id] = nil
+        assistants[id]?.clear()
+        assistants[id] = nil
         if cssSiteID == id { cssSiteID = nil }
         if editorSiteID == id { editorSiteID = nil }
         manifests[id] = nil
@@ -135,6 +174,15 @@ final class AppModel {
         return styles
     }
 
+    /// The Ask Claude conversation for a site, created on first use.
+    func assistant(for id: UUID) -> AssistantModel? {
+        if let existing = assistants[id] { return existing }
+        guard site(id) != nil else { return nil }
+        let assistant = AssistantModel(siteID: id, app: self)
+        assistants[id] = assistant
+        return assistant
+    }
+
     private func saveMusicSettings(for id: UUID, folder: URL?, pagePath: String, subtitles: [String: String]) {
         guard let index = sites.firstIndex(where: { $0.id == id }) else { return }
         sites[index].musicFolder = folder?.path
@@ -167,6 +215,18 @@ final class AppModel {
                 self?.finishSnapshot(for: id, manifest: nil, error: error)
             }
         }
+    }
+
+    /// Takes a snapshot (or waits for the one running) and returns the newest one.
+    func snapshotAndWait(for id: UUID) async -> SnapshotManifest? {
+        let before = manifests[id]?.first?.id
+        if snapshotTasks[id] == nil { startSnapshot(for: id) }
+        while snapshotTasks[id] != nil {
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            if Task.isCancelled { return nil }
+        }
+        guard let newest = manifests[id]?.first, newest.id != before else { return nil }
+        return newest
     }
 
     func cancelSnapshot(for id: UUID) {

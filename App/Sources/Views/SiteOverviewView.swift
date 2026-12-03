@@ -65,7 +65,7 @@ struct SiteOverviewView: View {
                 }
 
                 Section("Coming in later updates") {
-                    Text("Selecting and editing elements, the style layer, publishing, hand-off editing for content, the AI assistant and the site health dashboard.")
+                    Text("Styling other pages, hand-off editing for other content, and a site health dashboard.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

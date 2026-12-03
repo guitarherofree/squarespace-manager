@@ -4,12 +4,14 @@ import SwiftUI
 struct SettingsView: View {
     var body: some View {
         TabView {
+            ClaudeSettingsView()
+                .tabItem { Label("Claude", systemImage: "sparkles") }
             UpdateSettingsView()
                 .tabItem { Label("Updates", systemImage: "arrow.down.circle") }
             AboutSettingsView()
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
-        .frame(width: 500, height: 420)
+        .frame(width: 520, height: 460)
     }
 }
 

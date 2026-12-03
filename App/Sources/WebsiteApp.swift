@@ -43,6 +43,7 @@ struct WebsiteApp: App {
 
         Settings {
             SettingsView()
+                .environment(model)
                 .environment(updates)
         }
     }
